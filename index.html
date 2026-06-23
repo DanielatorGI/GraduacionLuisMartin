@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graduación PROM 2027</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="media/Luis Miguel - Sueña (Video Con Letra).mp3" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+    </audio>
+
+    <header class="top-header">
+        <div id="countdown" class="countdown">
+            <div class="time-box">
+                <span id="days">00</span>
+                <p>Días</p>
+            </div>
+            <div class="time-box">
+                <span id="hours">00</span>
+                <p>Horas</p>
+            </div>
+            <div class="time-box">
+                <span id="minutes">00</span>
+                <p>Minutos</p>
+            </div>
+            <div class="time-box">
+                <span id="seconds">00</span>
+                <p>Segundos</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="hero-section">
+        <img src="media/logo.png" class="decor-bg decor-top-right" alt="Decoración">
+        <img src="media/gorro.png" class="decor-bg decor-bottom-left" alt="Decoración">
+        
+        <div class="hero-content">
+            <h2 class="subtitle">INSTITUTO LUIS MARTIN</h2>
+            <h1 class="title">INVITACION</h1>
+            <p class="date">CEREMONIA DE GRADUACIÓN</p>
+            <p class="date">09 de julio de 2026</p>
+            <p class="time">08:00 am</p>
+            <p class="date">En las instalaciones del Colegio</p>
+            <p>-------------------</p>
+            <p class="date">Misa de Acción de</p>
+            <p class="date">Gracias de fin de Ciclo</p>
+            <p class="date">03 de julio de 2026</p>
+            <p class="time">08:00 am</p>
+        </div>
+    </main>
+
+    <section class="carousel-section">
+        <div class="carousel">
+            <div class="slide active polaroid" onclick="openModal('grupoA')">
+                <img src="media/3a.jpg" alt="Grupo A">
+                <div class="polaroid-text">Grupo A - Generación 2027</div>
+                <div class="click-hint">Toque para ver alumnos</div>
+            </div>
+            <div class="slide polaroid" onclick="openModal('grupoB')">
+                <img src="media/3b.jpg" alt="Grupo B">
+                <div class="polaroid-text">Grupo B - Generación 2027</div>
+                <div class="click-hint">Toque para ver alumnos</div>
+            </div>
+        </div>
+        
+        <div class="carousel-controls">
+            <button id="btn-3a" class="group-btn">3-A</button>
+            <button id="btn-3b" class="group-btn">3-B</button>
+        </div>
+    </section>
+
+    <div id="student-modal" class="modal">
+        <div class="modal-content" id="modal-content-bg">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modal-title">Lista de Alumnos</h2>
+            <ul id="student-list"></ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

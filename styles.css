@@ -1,0 +1,421 @@
+/* Variables de color basadas en tu imagen */
+:root {
+    --azul-marino: #1a2b4c;
+    --dorado: #d4a34b;
+    --crema: #fdfaf3;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--azul-marino); /* Fondo base */
+    color: #333;
+    text-align: center;
+}
+
+/* --- SECCIÓN 1: CONTADOR (Azul Marino) --- */
+.top-header {
+    background-color: var(--azul-marino);
+    padding: 30px 10px;
+    display: flex;
+    justify-content: center;
+}
+
+.countdown {
+    display: flex;
+    gap: 15px;
+}
+
+.time-box {
+    background-color: white;
+    padding: 10px;
+    border-radius: 8px;
+    min-width: 65px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+.time-box span {
+    display: block;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--dorado);
+    line-height: 1;
+    margin-bottom: 5px;
+}
+
+.time-box p {
+    font-size: 0.75rem;
+    color: var(--dorado);
+    text-transform: uppercase;
+}
+
+/* --- SECCIÓN 2: HERO (Crema) --- */
+.hero-section {
+    background-color: var(--crema);
+    /* Si tienes la imagen de los birretes, descomenta la siguiente línea y pon la ruta: */
+    /* background-image: url('fondo-birretes.jpg'); */
+    background-size: cover;
+    background-position: center;
+    padding: 60px 20px;
+    position: relative;
+}
+
+.hero-content {
+    color: var(--dorado);
+}
+
+.subtitle {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin-bottom: 5px;
+}
+
+.title {
+    font-family: 'Playfair Display', serif; /* Tipo de letra más clásica */
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+}
+
+.date, .time {
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+}
+
+/* --- SECCIÓN 3: CARRUSEL POLAROID --- */
+.carousel-section {
+    background-color: var(--azul-marino);
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.carousel {
+    position: relative;
+    width: 100%;
+    max-width: 350px; /* Tamaño del celular */
+}
+
+/* El efecto Polaroid */
+.polaroid {
+    background: white;
+    padding: 15px 15px 60px 15px; /* Más padding abajo para el texto */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+    border-radius: 2px;
+    display: none; /* Oculto por defecto para el carrusel */
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.polaroid:hover {
+    transform: scale(1.02); /* Pequeño zoom al pasar el mouse/dedo */
+}
+
+.polaroid.active {
+    display: block;
+    animation: fadeIn 0.8s;
+}
+
+.polaroid img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.polaroid-text {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    width: 100%;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: black;
+}
+
+.click-hint {
+    position: absolute;
+    bottom: 5px;
+    left: 0;
+    width: 100%;
+    font-size: 0.7rem;
+    color: gray;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.pause-btn {
+    margin-top: 25px;
+    padding: 10px 20px;
+    background-color: transparent;
+    color: var(--crema);
+    border: 1px solid var(--crema);
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    transition: background 0.3s;
+}
+
+.pause-btn:hover {
+    background-color: var(--crema);
+    color: var(--azul-marino);
+}
+
+/* --- MODAL --- */
+.modal {
+    display: none; 
+    position: fixed; 
+    z-index: 100; 
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    background-color: rgba(0,0,0,0.8); 
+    backdrop-filter: blur(5px); /* Efecto borroso de fondo */
+}
+
+.modal-content {
+    background-color: var(--crema);
+    margin: 20% auto; 
+    padding: 25px;
+    border-radius: 10px;
+    width: 90%; 
+    max-width: 400px;
+    color: var(--azul-marino);
+}
+
+.close-btn {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-btn:hover {
+    color: var(--dorado);
+}
+
+#student-list {
+    list-style-type: none;
+    margin-top: 15px;
+    text-align: left;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+#student-list li {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+/* --- Imágenes de fondo en el Hero --- */
+.hero-section {
+    position: relative; /* Muy importante para que las imágenes absolutas no se salgan */
+    overflow: hidden;
+}
+
+.decor-bg {
+    position: absolute;
+    opacity: 0.15; /* Baja opacidad para que sean marca de agua/fondo */
+    z-index: 0;
+    width: 250px; /* Ajusta el tamaño según necesites */
+}
+
+/* Equivalente a tu línea roja (Arriba a la derecha) */
+.decor-top-right {
+    top: 5%;
+    right: -10%;
+}
+
+/* Equivalente a tu línea azul (Abajo a la izquierda) */
+.decor-bottom-left {
+    bottom: 5%;
+    left: -10%;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1; /* Para que el texto quede por encima de las decoraciones */
+}
+
+/* --- Controles del Carrusel --- */
+.carousel-controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.group-btn {
+    padding: 10px 25px;
+    border: 2px solid #d4af37; /* Color dorado de ejemplo */
+    background-color: transparent;
+    color: #d4af37;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+/* Estado presionado */
+.group-btn.active {
+    background-color: #d4af37;
+    color: #fff;
+    box-shadow: inset 0 3px 5px rgba(0,0,0,0.2);
+}
+
+/* --- Modal --- */
+#modal-content-bg {
+    /* La transición suave al cambiar de foto de fondo */
+    transition: background-image 0.3s ease; 
+    border-radius: 10px;
+    padding: 30px;
+}
+
+/* Dividir la lista en 2 columnas */
+#student-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Dos columnas del mismo ancho */
+    gap: 10px 20px; /* Espacio vertical y horizontal entre nombres */
+    list-style-type: none;
+    padding: 0;
+    text-align: left;
+}
+
+#student-list li {
+    background-color: rgba(255, 255, 255, 0.8); /* Fondo semi-transparente para leer mejor */
+    padding: 8px;
+    border-radius: 4px;
+}
+
+/* --- Ajustes del Carrusel y las Fotos (Polaroid) --- */
+.carousel-section {
+    position: relative;
+    z-index: 10; /* Asegura que esta sección esté por encima de fondos y se pueda clickear */
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.carousel {
+    position: relative;
+    max-width: 500px; /* Evita que las fotos se hagan gigantes en pantallas grandes */
+    margin: 0 auto;
+}
+
+.polaroid {
+    background: #fff;
+    padding: 15px 15px 40px 15px; /* Estilo clásico de polaroid con más espacio abajo */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    border-radius: 8px;
+    cursor: pointer; /* ESTO ES CLAVE: Cambia el cursor para indicar que es clickeable */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    
+    /* Para el efecto de carrusel (asegúrate de mantener la lógica de ocultar/mostrar) */
+    display: none; 
+}
+
+.polaroid.active {
+    display: block; /* Solo muestra la activa */
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+/* Efecto al pasar el mouse por encima de la foto */
+.polaroid:hover {
+    transform: scale(1.03) translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+}
+
+.polaroid img {
+    width: 100%;
+    height: 350px; /* Altura fija para que todas las fotos se vean del mismo tamaño */
+    object-fit: cover; /* Recorta la imagen sin deformarla para que llene el espacio */
+    border-radius: 4px;
+}
+
+.polaroid-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: #1a2a42;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.click-hint {
+    font-size: 0.85rem;
+    color: #888;
+    margin-top: 5px;
+    font-style: italic;
+}
+
+/* Animación suave para cuando cambia la foto */
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* --- Nuevos Controles del Carrusel (Botones 3-A y 3-B) --- */
+.carousel-controls {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.group-btn {
+    background-color: #1a2a42; /* Azul oscuro elegante */
+    color: #d4af37; /* Dorado */
+    border: 2px solid #d4af37;
+    padding: 12px 35px;
+    font-size: 16px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    border-radius: 50px; /* Forma de píldora redonda */
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+/* Efecto cuando pasas el mouse (Hover) */
+.group-btn:hover {
+    background-color: #d4af37;
+    color: #1a2a42;
+    transform: translateY(-3px); /* Se levanta un poquito */
+    box-shadow: 0 8px 15px rgba(212, 175, 55, 0.3); /* Sombra dorada */
+}
+
+/* Efecto cuando el botón se queda presionado (Activo) */
+.group-btn.active {
+    background-color: #d4af37;
+    color: #1a2a42;
+    border-color: #1a2a42;
+    transform: translateY(0);
+    box-shadow: inset 0 4px 8px rgba(0,0,0,0.3); /* Sombra interior para que parezca hundido */
+}
+/* --- Modal y Lista de Alumnos --- */
+.modal-content {
+    max-width: 600px; /* Tamaño máximo para la ventana modal */
+    margin: 5% auto; /* Centrado */
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    overflow: hidden; /* Evita que las esquinas del fondo se salgan */
+}
+
+#modal-content-bg {
+    min-height: 400px; /* Asegura que la ventana tenga buena altura aunque la lista sea corta */
+}
