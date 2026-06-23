@@ -140,10 +140,10 @@ function openModal(grupo) {
     studentList.innerHTML = ''; // Limpiar lista
 
     if (grupo === 'grupoA') {
-        modalTitle.textContent = 'Lista de Alumnos - 3-A';
+        modalTitle.textContent = 'Lista de Alumnos 3-A';
         modalContent.style.backgroundImage = "linear-gradient(rgba(255,255,255,0.85), rgba(255,255,255,0.85)), url('media/3a.jpg')";
     } else {
-        modalTitle.textContent = 'Lista de Alumnos - 3-B';
+        modalTitle.textContent = 'Lista de Alumnos 3-B';
         modalContent.style.backgroundImage = "linear-gradient(rgba(255,255,255,0.85), rgba(255,255,255,0.85)), url('media/3b.jpg')";
     }
 
